@@ -1,4 +1,25 @@
-# Disc Studio
+<!-- github-only -->
+<p align="center">
+  <img src="assets/disc-studio.png" width="120" alt="Disc Studio logo">
+</p>
+
+<h1 align="center">Disc Studio</h1>
+
+<p align="center"><b>Design pictures for the data side of CDs and DVDs, preview how they catch the light, and burn them.</b></p>
+
+<p align="center">
+  <a href="https://github.com/nikolavel04/disc-studio/releases/latest"><img src="https://img.shields.io/github/v/release/nikolavel04/disc-studio?label=version&color=7c5cd6" alt="version"></a>
+  <img src="https://img.shields.io/badge/python-3.9%2B-3776AB" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/platform-Linux-e07ad9" alt="platform Linux">
+  <img src="https://img.shields.io/badge/discs-DVD%20%7C%20CD-6fd3ff" alt="discs DVD | CD">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/nikolavel04/disc-studio?color=6fd39b" alt="license"></a>
+  <a href="https://github.com/nikolavel04/disc-studio/stargazers"><img src="https://img.shields.io/github/stars/nikolavel04/disc-studio?color=555" alt="stars"></a>
+  <a href="https://ko-fi.com/nikolavel"><img src="https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
+</p>
+
+---
+<!-- /github-only -->
+<!-- app: # Disc Studio -->
 
 Disc Studio lays out pictures, text and drawings for the **data side of a DVD or CD**, shows how the disc will catch the light, and burns the result. Nothing is printed: the picture is written into the data itself, so it appears in the rainbow sheen of the disc when you tilt it under a light.
 
