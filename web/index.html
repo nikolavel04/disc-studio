@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disc Studio</title>
+<link rel="icon" href="static/img/favicon.svg">
+<link rel="stylesheet" href="static/css/app.css"></head><body>
+<div id="app">
+<nav id="menubar">
+  <span class="logo" title="Disc Studio"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cd6"/><stop offset=".45" stop-color="#e07ad9"/><stop offset=".75" stop-color="#6fd3ff"/><stop offset="1" stop-color="#6fd39b"/></linearGradient></defs><path d="M1.5 16a14.5 14.5 0 1 0 29.0 0a14.5 14.5 0 1 0 -29.0 0ZM13.6 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="url(#lg)" fill-rule="evenodd"/><path d="M12.27 11.05L7.27 4.42A14.5 14.5 0 0 1 11.52 2.21L14.08 10.10ZM19.73 20.95L24.73 27.58A14.5 14.5 0 0 1 20.48 29.79L17.92 21.90Z" fill="#fff" fill-opacity=".38"/><path d="M21.37 12.90L28.56 8.75A14.5 14.5 0 0 1 29.87 11.76L21.93 14.19ZM10.63 19.10L3.44 23.25A14.5 14.5 0 0 1 2.13 20.24L10.07 17.81Z" fill="#fff" fill-opacity=".18"/><circle cx="16" cy="16" r="13.2" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".7"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#1b1b1b" stroke-opacity=".35"/><path d="M9.8 16a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0ZM13.6 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="#e9e6f2" fill-opacity=".55" fill-rule="evenodd"/><circle cx="16" cy="16" r="6.2" fill="none" stroke="#1b1b1b" stroke-opacity=".25" stroke-width=".6"/><circle cx="16" cy="16" r="4" fill="none" stroke="#1b1b1b" stroke-opacity=".3" stroke-width=".6"/><circle cx="16" cy="16" r="2.4" fill="none" stroke="#1b1b1b" stroke-opacity=".45" stroke-width=".8"/></svg><span>Disc Studio</span></span>
+  <div class="menu"><button class="mt">File</button><div class="dd">
+    <button class="mi" id="mNew">New design</button>
+    <button class="mi" id="bOpen">Open…<span class="k">Ctrl+O</span></button>
+    <button class="mi" id="bSave">Save…<span class="k">Ctrl+S</span></button>
+    <button class="mi" id="mRestore" disabled>Restore last design</button>
+    <div class="sep"></div>
+    <button class="mi" id="mExport">Export preview image…</button>
+    <div class="sep"></div>
+    <button class="mi" id="bImage">Make picture.iso</button>
+    <button class="mi" id="bImageBurn">Make and burn…</button>
+    <button class="mi" id="bPicBurn">Burn existing picture.iso…</button>
+    <div class="sep"></div>
+    <button class="mi" id="mShortcut"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M10 12.5l4-4M10.5 8.5H14V12"/></svg></span>Create shortcut…</button>
+    <button class="mi" id="mQuit">Stop the Disc Studio server…</button>
+  </div></div>
+  <div class="menu"><button class="mt">Edit</button><div class="dd">
+    <button class="mi" id="mUndo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo<span class="k">Ctrl+Z</span></button>
+    <button class="mi" id="mRedo"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></span>Redo<span class="k">Ctrl+Shift+Z</span></button>
+    <div class="sep"></div>
+    <button class="mi" id="mDup">Duplicate layer<span class="k">Ctrl+J</span></button>
+    <button class="mi" id="mDel">Delete layer<span class="k">Del</span></button>
+    <button class="mi" id="mHide">Show / hide layer</button>
+    <div class="sep"></div>
+    <button class="mi" id="mToolErase"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12"/><path d="M4.6 15.4l9.2-9.2a2 2 0 0 1 2.8 0l2.9 2.9a2 2 0 0 1 0 2.8L12.3 19H8.2z"/><path d="M9.3 10.7l4.6 4.6"/></svg></span>Eraser<span class="k">E</span></button>
+    <button class="mi" id="mToolCrop"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V16a2 2 0 0 0 2 2h13.5"/><path d="M18 21.5V8a2 2 0 0 0-2-2H2.5"/></svg></span>Crop picture<span class="k">C</span></button>
+    <div class="sep"></div>
+    <button class="mi" id="mUp">Bring forward<span class="k">Ctrl+]</span></button>
+    <button class="mi" id="mDown">Send backward<span class="k">Ctrl+[</span></button>
+  </div></div>
+  <div class="menu"><button class="mt">Layer</button><div class="dd">
+    <button class="mi" id="mAddImg">New image…</button>
+    <button class="mi" id="mAddText">New text</button>
+    <button class="mi" id="mAddDraw">New drawing</button>
+    <button class="mi" id="mPattern"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M7.6 5.5v3M6.1 7h3M16.4 15.5v3M14.9 17h3"/></svg></span>Insert test pattern…</button>
+    <button class="mi" id="mExamples"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2.5l1.2 3M21.5 12l-3 1.2M12 21.5l-1.2-3M2.5 12l3-1.2"/></svg></span>Example pictures…</button>
+    <button class="mi" id="mTemplates"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="M6.2 8.2a7 7 0 0 1 11.6 0"/><path d="M7.5 15.8a5.6 5.6 0 0 0 9 0"/></svg></span>Templates…</button>
+    <button class="mi" id="mPano"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.5"/><path d="M4.2 9.6l2.6-2.4 2 1.6 3-3.3 3.2 3 2-1.4 2.6 2.4"/></svg></span>Panorama ring…</button>
+    <button class="mi" id="mMosaic"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><rect x="14" y="9.5" width="5" height="5"/><rect x="5" y="9.5" width="5" height="5"/><rect x="9.5" y="5" width="5" height="5"/><rect x="9.5" y="14" width="5" height="5"/></svg></span>Mosaic across discs…</button>
+    <div class="sep"></div>
+    <div class="lbl">Selected layer</div>
+    <button class="mi" id="mRadIn">Radial: top towards the centre</button>
+    <button class="mi" id="mRadOut">Radial: top towards the rim</button>
+    <button class="mi" id="mRadOff">Radial: off</button>
+    <div class="sep"></div>
+    <button class="mi" id="mFit">Fit picture</button>
+    <button class="mi" id="mFill">Fill with picture</button>
+    <button class="mi" id="mCentre">Centre</button>
+    <button class="mi" id="mRot0">Rotation 0°</button>
+  </div></div>
+  <div class="menu"><button class="mt">View</button><div class="dd">
+    <button class="mi" id="vEdit">Edit<span class="k">1</span></button>
+    <button class="mi" id="vReal">Real preview<span class="k">2</span></button>
+    <button class="mi" id="v3d">3D<span class="k">3</span></button>
+    <div class="sep"></div>
+    <button class="mi" id="bZoomIn">Zoom in<span class="k">Ctrl++</span></button>
+    <button class="mi" id="bZoomOut">Zoom out<span class="k">Ctrl+−</span></button>
+    <button class="mi" id="bViewL">Turn view left 15°</button>
+    <button class="mi" id="bViewR">Turn view right 15°</button>
+    <button class="mi" id="bViewReset">Reset view<span class="k">Ctrl+0</span></button>
+    <div class="sep"></div>
+    <button class="mi bwOnly" id="mGrey">Show pictures in grey</button>
+    <button class="mi" id="mBounds">Show picture bounds</button>
+    <button class="mi bwOnly" id="mOrig">Show original colours</button>
+    <button class="mi colourOnly" id="mConv">Show converted colours</button>
+    <div class="sep"></div>
+    <div class="lbl">Panels</div>
+    <button class="mi" id="mPanProps">Properties</button>
+    <button class="mi" id="mPanLayers">Layers</button>
+    <button class="mi" id="mConsole">Console</button>
+    <button class="mi" id="mPanLight">Light (real preview)</button>
+    <button class="mi" id="mPanReset">Reset panels</button>
+  </div></div>
+  <div class="menu"><button class="mt">Colour</button><div class="dd">
+    <button class="mi" id="mBW">Black and white</button>
+    <button class="mi" id="mColour">Colour</button>
+    <div class="sep"></div>
+    <button class="mi" id="mColourSet">Colour settings…</button>
+    <button class="mi" id="mConvert">Convert colours</button>
+  </div></div>
+  <div class="menu"><button class="mt">Calibration</button><div class="dd">
+    <button class="mi" id="mCalList">Calibrations…</button>
+    <div class="sep"></div>
+    <button class="mi" id="mCalRnd">1. Random-data disc…</button>
+    <button class="mi" id="mCalTiming">2. Drive check (timing)…</button>
+    <button class="mi" id="mCalGeo">3. Geometry measurement…</button>
+    <div class="sep"></div>
+    <button class="mi" id="mTune">4. Fine-tune from a photo…</button>
+  </div></div>
+  <div class="menu"><button class="mt">Disc</button><div class="dd">
+    <button class="mi" id="mDrive">Drive…</button>
+    <button class="mi" id="mFiles">Files on the disc…</button>
+    <button class="mi" id="mHistory"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v3.6h3.6"/><path d="M12 7.5V12l3 2"/></svg></span>Burn history…</button>
+    <div class="sep"></div>
+    <button class="mi" data-run="info">Disc information</button>
+    <button class="mi" id="bEject">Eject</button>
+    <div class="sep"></div>
+    <button class="mi" id="mBurnSet">Burning and drawing zone…</button>
+    <button class="mi" id="bBlank">Blank DVD-RW…</button>
+  </div></div>
+  <div class="menu"><button class="mt">Help</button><div class="dd">
+    <button class="mi" id="mReadme"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></svg></span>README</button>
+    <button class="mi" id="mKeys">Keyboard and mouse</button>
+    <button class="mi" id="mSupport"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></span>Support Disc Studio…</button>
+    <button class="mi" id="mAbout">About Disc Studio</button>
+  </div></div>
+</nav>
+
+<div id="opts">
+  <div class="grp" id="toolOpts" style="display:none"></div>
+  <div class="grp"><span class="optl">Disc</span><select id="mediaSel" title="DVD or CD: each has its own calibrations, images and burner"><option value="dvd">DVD</option><option value="cd">CD</option></select></div>
+  <div class="grp" id="mosaicBar" style="display:none"><span class="optl">Mosaic disc</span><select id="mzDisc"></select><span class="optl" id="mzOf"></span>
+    <button class="btn sec" id="mzBurnAll" style="margin:0;padding:3px 10px">Burn all…</button><button class="btn sec" id="mzMap" style="margin:0;padding:3px 10px">Map…</button>
+    <button class="btn sec" id="mzEdit" style="margin:0;padding:3px 10px">Settings…</button><button class="btn sec" id="mzLeave" style="margin:0;padding:3px 10px" title="Back to an ordinary design">✕</button></div>
+  <div class="grp cdOnly" title="CD: where the data sits along the track cannot be timed. Twisted radial lines mean this number is off; the fine-tune from a photo corrects the same twist."><span class="optl">Along-track</span><input type="number" id="alongTrack" value="0" step="1" style="width:64px"><span class="optl">frames</span></div>
+  <div class="grp"><span class="optl">Output</span><select id="outMode"><option value="bw">Black and white</option><option value="colour">Colour</option></select></div>
+  <div class="grp"><span class="optl">Calibration</span><button class="btn sec" id="optCal" style="margin:0;max-width:230px;overflow:hidden;text-overflow:ellipsis">none</button></div>
+  <div class="grp"><span class="optl">Zone</span><input type="number" id="rIn" step="0.05" value="24.6"><span class="optl">to</span><input type="number" id="rMax" step="0.05" value="56"><span class="optl">mm</span><button class="btn sec" id="bZoneFit" style="margin:0;padding:3px 8px" title="Set the zone to what the selected calibration measured">Fit</button><span class="warn" id="zoneWarn"></span></div>
+  <div class="grp bwOnly"><span class="optl">Background</span><select id="bg"><option value="light">light</option><option value="dark">dark</option></select></div>
+  <div class="grp colourOnly"><span class="optl">Background</span><input type="color" id="cBg" value="#ffffff"></div>
+  <div class="grp colourOnly"><button class="btn" id="bConvert" style="margin:0">Convert colours</button><span class="file" id="cStatus"></span></div>
+</div>
+
+<div id="tools">
+  <button class="tool" id="tUndo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  <button class="tool" id="tRedo" title="Redo (Ctrl+Shift+Z)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+  <div class="tsep"></div>
+  <button class="tool on" id="tMove" title="Move, resize, rotate (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
+  <button class="tool" id="tDraw" title="Draw (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M14 7l3.5 3.5"/></svg></button>
+  <button class="tool" id="tErase" title="Eraser: erase from the selected layer (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12"/><path d="M4.6 15.4l9.2-9.2a2 2 0 0 1 2.8 0l2.9 2.9a2 2 0 0 1 0 2.8L12.3 19H8.2z"/><path d="M9.3 10.7l4.6 4.6"/></svg></button>
+  <button class="tool" id="tCrop" title="Crop a picture (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V16a2 2 0 0 0 2 2h13.5"/><path d="M18 21.5V8a2 2 0 0 0-2-2H2.5"/></svg></button>
+  <div class="tsep"></div>
+  <button class="tool" id="bAddImg" title="New image layer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.7"/><path d="M4 18l5.5-5.5 4 4 2.5-2.5L20 18"/></svg></button><input type="file" id="picFile" accept="image/*" multiple hidden>
+  <button class="tool" id="bAddText" title="New text layer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6"/></svg></button>
+  <button class="tool" id="bAddDraw" title="New drawing layer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18c2.5-5 4.5 2 7.5-2.5S14 9 17 10"/><path d="M15.5 4.5l4 4-2.5 2.5-4-4z"/></svg></button>
+  <button class="tool" id="tMosaic" title="Mosaic across discs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><rect x="14" y="9.5" width="5" height="5"/><rect x="5" y="9.5" width="5" height="5"/><rect x="9.5" y="5" width="5" height="5"/><rect x="9.5" y="14" width="5" height="5"/></svg></button>
+  <button class="tool" id="tExamples" title="Example pictures: ready to burn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2.5l1.2 3M21.5 12l-3 1.2M12 21.5l-1.2-3M2.5 12l3-1.2"/></svg></button>
+  <button class="tool" id="tTemplates" title="Templates: mixtape, birthday, gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="M6.2 8.2a7 7 0 0 1 11.6 0"/><path d="M7.5 15.8a5.6 5.6 0 0 0 9 0"/></svg></button>
+  <button class="tool" id="tPano" title="Panorama ring: a wide picture around the disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.5"/><path d="M4.2 9.6l2.6-2.4 2 1.6 3-3.3 3.2 3 2-1.4 2.6 2.4"/></svg></button>
+  <button class="tool" id="tPattern" title="Insert a test pattern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M7.6 5.5v3M6.1 7h3M16.4 15.5v3M14.9 17h3"/></svg></button>
+  <div class="tsep"></div>
+  <button class="tool" id="tEdit" title="Edit view (1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M14.5 5.5l4 4"/></svg></button>
+  <button class="tool" id="tReal" title="Real preview (2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <button class="tool" id="t3d" title="3D (3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
+</div>
+
+<main id="work">
+  <div id="designSec" style="display:contents">
+    <div id="stage"><canvas id="cv" width="640" height="640"></canvas><canvas id="ov"></canvas><canvas id="gl" width="640" height="640"></canvas></div>
+  </div>
+</main>
+
+<div id="status">
+  <span id="statusView">Edit</span>
+  <span class="editOnly" style="display:inline-flex;align-items:center;gap:4px">
+    <button class="ic" id="sZoomOut" title="Zoom out">−</button><output id="oZoom">100%</output><button class="ic" id="sZoomIn" title="Zoom in">+</button>
+    <span style="width:8px"></span>⟲<input type="range" id="sViewRot" min="-180" max="180" step="1" value="0" title="Turn the view (Alt + wheel)"><output id="oViewRot">0°</output>
+  </span>
+  <span class="sp"></span>
+  <span id="projInfo"></span>
+  <span id="meta"></span>
+</div>
+
+<aside id="side"><div id="sideGrip" title="Drag to resize"></div>
+  <section class="pnl" id="pLight"><div class="ph">Light</div><div class="pb">
+    <div id="realCtl">
+      <div class="row">
+        <label>Light <select id="rMode"><option value="phone">Phone: camera with flash</option><option value="lamp">Lamp: camera stays still</option></select></label>
+        <label><input type="checkbox" id="rOrbit"> Orbit</label>
+        <label><input type="checkbox" id="rPhoto" checked> Photo colours</label>
+        <button class="btn sec" id="rPose">Reset pose</button>
+        <label class="colourOnly">Model <select id="rModel"><option value="a3">Colour model (as the conversion)</option><option value="lin">Simple model</option></select></label>
+      </div>
+      <div class="grid2">
+        <span>Light height</span><input type="range" id="rLH" min="60" max="900" value="330"><output id="oLH"></output>
+        <span>Camera height</span><input type="range" id="rCH" min="60" max="900" value="330"><output id="oCH"></output>
+        <span>Exposure</span><input type="range" id="rExp" min="0.3" max="4" step="0.05" value="1"><output id="oExp"></output>
+        <span class="colourOnly">Room light</span><input class="colourOnly" type="range" id="rVeil" min="0" max="25" step="0.5" value="1"><output class="colourOnly" id="oVeil"></output>
+      </div>
+      <p class="file" id="rInfo"></p>
+      <p class="hint">disc-probe's measured light model, like a photo in a dark room. Measured on DVD-R; a DVD±RW usually shows less contrast.</p>
+    </div>
+  </div></section>
+  <section class="pnl" id="pProps"><div class="ph">Properties</div><div class="pb"><div id="props"></div></div></section>
+  <section class="pnl" id="pLayers"><div class="ph">Layers<span class="r">top first</span></div><div class="pb"><div id="layers"></div></div></section>
+  <section class="pnl" id="pConsole"><div class="ph">Console<span class="r" id="consoleState"></span></div><div class="pb" id="jobpanel">
+    <div id="jobhead"><span id="jobtitle">No job yet</span><button class="btn danger" id="bCancel" disabled style="margin-left:auto;padding:3px 10px">Cancel</button><button class="btn sec" id="toggleLog" style="padding:3px 10px">Hide log</button><span id="jobinfo"></span></div>
+    <div class="barRow"><span class="bl">Step</span><div class="bar" id="barStep"><div></div></div><span class="bp" id="pStep"></span></div>
+    <div class="barRow"><span class="bl">Total</span><div class="bar total" id="bar"><div></div></div><span class="bp" id="pAll"></span></div>
+    <pre id="log"></pre>
+  </div></section>
+</aside>
+</div>
+
+<!-- calibration -->
+<dialog id="dCal"><div class="dh">Calibration<button class="x" data-close>×</button></div><div class="db">
+  <div class="tabs"><button class="tab" data-tab="tCalList">Calibrations</button><button class="tab" data-tab="tCalRnd">1. Random disc</button><button class="tab" data-tab="tCalTiming">2. Drive check</button><button class="tab" data-tab="tCalGeo">3. Geometry</button></div>
+  <div class="tp" id="tCalList">
+    <p class="hint">The measurement of your disc type on your drive. The selected one is used for every picture.</p>
+    <div id="geos"></div>
+    <div class="row"><button class="btn sec" id="bGeoUp">Load calibration…</button><button class="btn sec" id="bRefresh">Refresh</button>
+      <input type="file" id="geoFiles" multiple accept=".json,.zip" hidden></div>
+    <p class="hint">A zip of a whole <code>results/geo-…</code> folder, or <code>summary.json</code> together with <code>correction.json</code>.</p>
+  </div>
+  <div class="tp" id="tCalRnd">
+    <p class="hint">The measurement needs a disc filled with plain random data.</p>
+    <div class="row"><label>Sectors <input type="number" id="rndSectors" value="2295104" style="width:120px"></label><button class="btn sec" id="bScan">Read from the disc</button></div>
+    <div class="file" id="scanInfo"></div>
+    <div class="row"><button class="btn sec" id="bRndMake">Make random.iso</button><button class="btn" id="bRndBurn">Burn random.iso</button><button class="btn sec" id="bRndBoth">Make and burn</button></div>
+    <div class="file" id="fRandom"></div>
+    <p class="hint">The sector count is read from the disc in the drive when this opens; it must not exceed the disc's capacity.</p>
+  </div>
+  <div class="tp" id="tCalTiming">
+    <div class="row"><label>Speed <select id="tSpeed"></select></label><label>Reads <select id="tSectors"><option value="1">1 sector</option><option value="16">ECC block (16)</option></select></label><button class="btn" id="bTiming">Run</button></div>
+    <p class="hint">You want <b>CAV</b> with jitter below about 2°. If it says CLV or the jitter is large, try another speed.</p>
+    <div class="verdict" id="tmVerdict"></div>
+  </div>
+  <div class="tp" id="tCalGeo">
+    <div class="row"><label>Speed <select id="gSpeed"></select></label><label>Reads <select id="gSectors"><option value="1">1 sector</option><option value="16">ECC block (16)</option></select></label></div>
+    <div class="row"><label>LBA range <input type="text" id="gRanges" placeholder="default" style="width:170px"></label><label><input type="checkbox" id="gNoCorr"> skip extra correction</label></div>
+    <div class="row"><button class="btn" id="bGeo">Start measuring</button></div>
+    <p class="hint">Use the speed that gave CAV in the drive check. With the correction pass it can take over an hour.</p>
+    <div class="verdict" id="geoVerdict"></div>
+  </div>
+</div></dialog>
+
+<!-- colour settings -->
+<dialog id="dColour"><div class="dh">Colour settings<button class="x" data-close>×</button></div><div class="db" id="colourCtl">
+  <p class="hint">On a disc, colour comes from diffraction, so it depends on where you look from. The picture is converted for one camera position:
+    your phone held flat above the disc, flash on, at the height you choose. From other angles the colours shift. The palette comes from disc-probe's model
+    and is not yet confirmed by photos; a DVD±RW shows it paler.</p>
+  <div class="row">
+    <label>Phone <select id="cPhone"><option value="custom">My phone (enter flash distance)</option><option value="iphone17pro">iPhone 17 Pro</option></select></label>
+    <label id="cFlashL">Lens to flash <input type="number" id="cFlash" value="15" min="10" max="60" step="1"> mm</label>
+  </div>
+  <div class="row">
+    <label>Shooting height <select id="cHeight"><option>22.3</option><option selected>30</option><option>40</option><option>50</option><option>70</option></select> cm</label>
+    <label>Mapping <select id="cMap"><option value="perceptual">Perceptual (truer)</option><option value="vivid">Vivid (brighter)</option></select></label>
+    <label>Dither <select id="cDith"><option value="ordered">Ordered</option><option value="nearest">None</option></select></label>
+  </div>
+  <div class="row"><label><input type="checkbox" id="cArrow" checked> Direction arrow</label><label><input type="checkbox" id="cHybrid" checked> Hybrid: black and white where colour cannot show</label></div>
+  <div class="row"><label><input type="checkbox" id="cShowConv"> Show converted colours on the canvas</label></div>
+  <p class="hint">Lens to flash: on the back of your phone, from the centre of the main camera lens to the centre of the flash.
+    Lower shooting heights leave smaller zones without colour (above and below the centre, along the phone). Hybrid fills those zones in black and white.</p>
+</div></dialog>
+
+<!-- burning -->
+<dialog id="dBurn"><div class="dh">Burning and drawing zone<button class="x" data-close>×</button></div><div class="db">
+  <div class="row"><label>Burn speed <select id="burnSpeed"><option value="auto">auto</option><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label></div>
+  <p class="hint">A DVD+RW is never blanked, just written over. Full blanking (Disc → Blank DVD-RW) is only for DVD-RW.</p>
+  <div class="row"><label>CD is written with <select id="cdWay"><option value="auto">auto: try the ways in turn</option></select></label></div>
+  <p class="hint">Drives differ in the write mode they take for a CD picture (Mode 2 Form 1). On auto, cdrdao and wodim are tried in session-at-once, raw and track-at-once until one starts writing, and that one is kept for this drive. Burn the random disc and the pictures the same way.</p>
+  <div class="file" id="fPicture"></div>
+  <h3>Drawing zone</h3>
+  <p class="hint">The picture is drawn between the two radii in the option bar (Zone). They are set from the calibration's measured range;
+    disc-probe refuses a zone outside it. Inside the zone's inner edge the disc gets random data.</p>
+  <h3>Black and white</h3>
+  <div class="row"><label><input type="checkbox" id="orig"> Show original colours on the canvas</label></div>
+</div></dialog>
+
+<!-- help -->
+<dialog id="dReadme" class="wide"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></svg></span>README.md<button class="btn sec" id="bReadmeDl" style="margin:0 8px 0 auto;padding:2px 10px">Download</button><button class="x" data-close style="margin-left:0">×</button></div>
+  <div class="db"><article class="md" id="readme">Loading…</article></div></dialog>
+<dialog id="dKeys"><div class="dh">Keyboard and mouse<button class="x" data-close>×</button></div><div class="db"><table class="keys">
+  <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd> / <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></td><td>Undo / redo</td></tr>
+  <tr><td><kbd>V</kbd> / <kbd>B</kbd> / <kbd>E</kbd> / <kbd>C</kbd></td><td>Move / draw / eraser / crop tool</td></tr>
+  <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Smaller / larger brush or eraser</td></tr>
+  <tr><td><kbd>Esc</kbd>, <kbd>Enter</kbd></td><td>Back to the move tool (<kbd>Enter</kbd> finishes cropping)</td></tr>
+  <tr><td>Box edge / corner</td><td>Drag to resize / rotate (<kbd>Shift</kbd>: 15° steps)</td></tr>
+  <tr><td>Wheel</td><td>Size of the selected layer; <kbd>Shift</kbd> + wheel rotates it</td></tr>
+  <tr><td><kbd>Ctrl</kbd> + wheel, <kbd>Ctrl</kbd> <kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>Zoom the view / reset it</td></tr>
+  <tr><td><kbd>Alt</kbd> + wheel, the triangle at 12 o'clock</td><td>Turn the view (always around the disc's centre)</td></tr>
+  <tr><td>Drag an empty spot</td><td>Pan the view</td></tr>
+  <tr><td>Arrows (<kbd>Shift</kbd>)</td><td>Nudge 0.5 mm (2 mm)</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>J</kbd>, <kbd>Del</kbd>, <kbd>Ctrl</kbd> <kbd>[</kbd> <kbd>]</kbd></td><td>Duplicate, delete, move down / up</td></tr>
+  <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Edit / Real preview / 3D</td></tr>
+  <tr><td><kbd>Ctrl</kbd> <kbd>S</kbd> / <kbd>O</kbd></td><td>Save / open a .dstudio project</td></tr>
+  <tr><td>Pictures from a folder</td><td>Drop them on the disc: each becomes an image layer</td></tr>
+  <tr><td>Right click</td><td>A menu for the spot</td></tr>
+  <tr><td>3D</td><td>Drag turns the disc, <kbd>Shift</kbd> + drag moves the lamp, wheel = distance</td></tr>
+  <tr><td>Real preview</td><td>Move the mouse over the disc to move the light</td></tr>
+</table></div></dialog>
+<dialog id="dFiles"><div class="dh">Files on the disc<button class="x" data-close>×</button></div><div class="db">
+  <p class="hint">A data DVD with your picture on it: these files are written as a normal disc (ISO 9660 + Joliet) that any computer can open, on their own ring of the disc; the picture uses the rest.</p>
+  <div class="row"><label><input type="checkbox" id="fOn"> Put these files on the picture disc</label>
+    <label>Place <select id="fAt"><option value="inner">inner (from the hole)</option><option value="outer">outer (at the edge)</option></select></label></div>
+  <div class="fileList" id="fList"></div>
+  <div class="row"><button class="btn sec" id="fAdd">Add files…</button><button class="btn sec" id="fAddDir">Add a folder…</button><button class="btn sec" id="fClear">Remove all</button>
+    <input type="file" id="fPick" multiple hidden><input type="file" id="fPickDir" webkitdirectory multiple hidden></div>
+  <div class="fUp" id="fUp"><div class="bar"><div></div></div><span class="file" id="fUpTxt"></span></div>
+  <div class="fCap"><div class="fCapBar"><div id="fCapUsed"></div></div><span class="file" id="fCapTxt"></span></div>
+  <div class="verdict" id="fPlan"></div>
+  <div class="askBtns"><button class="btn" data-close>Done</button></div>
+</div></dialog>
+<dialog id="dExamples"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2.5l1.2 3M21.5 12l-3 1.2M12 21.5l-1.2-3M2.5 12l3-1.2"/></svg></span>Example pictures<button class="x" data-close>×</button></div><div class="db">
+  <p class="hint">Ready-made ring pictures. The one you pick is fitted to the writable zone of the disc in the drive's mode (CD or DVD), set to black and white with a clean threshold, and can be burned right away.</p>
+  <div class="exGrid" id="exGrid"></div>
+  <div class="exOpts"><label><input type="checkbox" id="exReplace" checked> Replace the current design</label><label><input type="checkbox" id="exInv"> Invert (light picture on a dark ring)</label></div>
+  <p class="hint" id="exFolder" style="margin:2px 0 10px"></p>
+  <div class="askBtns"><button class="btn sec" data-close>Cancel</button><button class="btn sec" id="exAdd" disabled>Add to the disc</button><button class="btn" id="exBurn" disabled>Add and burn…</button></div>
+</div></dialog>
+<dialog id="dHistory"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v3.6h3.6"/><path d="M12 7.5V12l3 2"/></svg></span>Burn history<button class="x" data-close>×</button></div><div class="db">
+  <div class="hsHead"><span id="hsSum" class="hint"></span><select id="hsFilter"><option value="">All discs</option><option value="dvd">DVD</option><option value="cd">CD</option></select></div>
+  <div id="hsList" class="hsList"></div>
+  <p class="hint" id="hsFolder" style="margin:8px 0 0"></p>
+  <input type="file" id="hsPhotoFile" accept="image/jpeg,image/png,image/webp" hidden>
+</div></dialog>
+<dialog id="dHsView" class="hsView"><div class="dh"><span id="hsViewT">Photo</span><button class="x" data-close>×</button></div><div class="db"><img id="hsViewImg" alt=""></div></dialog>
+<dialog id="dShortcut"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M10 12.5l4-4M10.5 8.5H14V12"/></svg></span>Create shortcut<button class="x" data-close>×</button></div><div class="db">
+  <p class="hint">A Disc Studio icon that starts the server (if it is not running yet) and opens the app in your browser, without a terminal.</p>
+  <div class="scOpts">
+    <label><input type="checkbox" id="scMenu" checked> In the applications menu <span class="hint">(Graphics)</span></label>
+    <label><input type="checkbox" id="scDesk" checked> On the desktop</label>
+    <label><input type="checkbox" id="scAuto"> Start the server when I log in <span class="hint">(no browser window; the phone link works right away)</span></label>
+    <label><input type="checkbox" id="scTerm"> Show a terminal window with the server's output</label>
+  </div>
+  <p class="hint" id="scState"></p>
+  <p class="hint">To stop a server started from the shortcut: File → Stop the Disc Studio server.</p>
+  <div class="askBtns"><button class="btn sec" data-close>Close</button><button class="btn" id="scApply">Save shortcuts</button></div>
+</div></dialog>
+<dialog id="dPano"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.5"/><path d="M4.2 9.6l2.6-2.4 2 1.6 3-3.3 3.2 3 2-1.4 2.6 2.4"/></svg></span>Panorama ring<button class="x" data-close>×</button></div><div class="db">
+  <p class="hint">A wide picture wrapped around the disc as a ring: a panorama, a skyline, a row of faces. Its left edge starts at the angle you choose and it runs clockwise.</p>
+  <div class="mzGrid">
+    <div><canvas id="pnPrev" width="300" height="300"></canvas><div class="row"><button class="btn sec" id="pnPick">Choose picture…</button><button class="btn sec" id="pnUseSel" title="Use the picture selected on the disc">Use selected</button><input type="file" id="pnFile" accept="image/*" hidden></div></div>
+    <div class="grid2">
+      <span>Outer radius</span><input type="range" id="pnOut" min="20" max="59" step=".1"><output id="oPnOut"></output>
+      <span>Inner radius</span><input type="range" id="pnIn" min="5" max="58" step=".1"><output id="oPnIn"></output>
+      <span>Proportions</span><label><input type="checkbox" id="pnKeep" checked> keep (sets the inner radius)</label><span></span>
+      <span>Start angle</span><input type="range" id="pnAng" min="0" max="359" step="1"><output id="oPnAng"></output>
+      <span>Top of picture</span><select id="pnTop"><option value="rim">towards the rim</option><option value="centre">towards the centre</option></select>
+      <span>Around the disc</span><select id="pnWrap"><option value="1">once</option><option value="2">twice</option><option value="3">three times</option><option value="4">four times</option></select>
+      <span>Seam</span><select id="pnSeam"><option value="blend">blend the ends</option><option value="mirror">mirror every other copy</option><option value="none">as it is</option></select>
+      <span class="bwOnly">Picture mode</span><select class="bwOnly" id="pnMode"></select>
+      <span class="bwOnly">Threshold</span><input class="bwOnly" type="range" id="pnThr" min="0" max="255" step="1"><output class="bwOnly" id="oPnThr"></output>
+      <span>Contrast</span><input type="range" id="pnCon" min="-100" max="100" step="1"><output id="oPnCon"></output>
+      <span>Brightness</span><input type="range" id="pnBri" min="-100" max="100" step="1"><output id="oPnBri"></output>
+    </div>
+  </div>
+  <div class="verdict on ok" id="pnNote" style="margin-top:12px"></div>
+  <div class="askBtns"><button class="btn sec" id="pnReset" style="margin-right:auto">Reset to defaults</button><button class="btn sec" data-close>Cancel</button><button class="btn" id="pnMake" disabled>Make the ring</button></div>
+</div></dialog>
+<dialog id="dTemplates"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="M6.2 8.2a7 7 0 0 1 11.6 0"/><path d="M7.5 15.8a5.6 5.6 0 0 0 9 0"/></svg></span>Templates<button class="x" data-close>×</button></div><div class="db">
+  <div class="tplPick" id="tplPick">
+    <button class="tplCard on" data-t="mixtape"><b>Mixtape</b><span>a curved title and the track list in arcs</span></button>
+    <button class="tplCard" data-t="birthday"><b>Birthday</b><span>a name, an age and stars</span></button>
+    <button class="tplCard" data-t="gift"><b>Gift</b><span>a dedication, from and to</span></button>
+  </div>
+  <div class="mzGrid">
+    <div><canvas id="tplPrev" width="300" height="300"></canvas></div>
+    <div class="grid2 tplForm" id="tplForm"></div>
+  </div>
+  <div class="exOpts" style="margin-top:10px"><label><input type="checkbox" id="tplReplace" checked> Replace the current design</label></div>
+  <p class="hint">Everything becomes ordinary text layers: move, resize or edit any of them afterwards.</p>
+  <div class="askBtns"><button class="btn sec" data-close>Cancel</button><button class="btn" id="tplMake">Use the template</button></div>
+</div></dialog>
+<dialog id="dSupport"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></span>Support Disc Studio<button class="x" data-close>×</button></div><div class="db">
+  <p>Disc Studio is free and open source, made in spare time with a lot of test discs along the way.</p>
+  <p class="hint">If it brought a smile to an old disc, a coffee on Ko-fi helps pay for blank discs to test on and keeps new features coming. Thank you! 🖤</p>
+  <div class="askBtns"><button class="btn sec" data-close>Maybe later</button><a class="btn kofi" href="https://ko-fi.com/nikolavel" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg> Open Ko-fi</a></div>
+</div></dialog>
+<dialog id="dMosaic"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><rect x="14" y="9.5" width="5" height="5"/><rect x="5" y="9.5" width="5" height="5"/><rect x="9.5" y="5" width="5" height="5"/><rect x="9.5" y="14" width="5" height="5"/></svg></span>Mosaic across discs<button class="x" data-close>×</button></div><div class="db">
+  <p class="hint">One big picture cut into square tiles, four on each disc. Every tile is burned turned the way its place on the disc is turned, so all tiles catch the light alike: after cutting, turn each one so its ▲ points up, and lay them out by their labels.</p>
+  <div class="mzGrid">
+    <div><canvas id="mzPrev" width="300" height="300"></canvas><label class="mzPv bwOnly"><input type="checkbox" id="mzPv"> Preview: how it burns (black and white)</label><div class="row"><button class="btn sec" id="mzPick">Choose picture…</button><button class="btn sec" id="mzUseSel" title="Use the picture selected on the disc">Use selected</button><input type="file" id="mzFile" accept="image/*" hidden></div></div>
+    <div class="grid2">
+      <span>Columns</span><input type="number" id="mzCols" min="1" max="16" value="4"><span></span>
+      <span>Rows</span><input type="number" id="mzRows" min="1" max="16" value="4"><span></span>
+      <span>Tile size</span><input type="range" id="mzSize" min="10" max="30" step="0.1" value="28"><output id="oMzSize"></output>
+      <span>Cut margin</span><input type="range" id="mzMargin" min="0.5" max="4" step="0.1" value="1.2"><output id="oMzMargin"></output>
+      <span>Cut guide</span><select id="mzFrame"><option value="corners">corner marks</option><option value="outline">outline</option><option value="">none</option></select>
+      <span>Labels</span><label><input type="checkbox" id="mzLabels" checked> A1, A2 … ▲</label><span></span>
+      <span class="bwOnly">Picture mode</span><select class="bwOnly" id="mzMode"></select>
+      <span class="bwOnly">Threshold</span><input class="bwOnly" type="range" id="mzThr" min="0" max="255" step="1" value="128"><output class="bwOnly" id="oMzThr"></output>
+      <span>Contrast</span><input type="range" id="mzCon" min="-80" max="150" step="1" value="20"><output id="oMzCon"></output>
+      <span>Brightness</span><input type="range" id="mzBri" min="-100" max="100" step="1" value="0"><output id="oMzBri"></output>
+    </div>
+  </div>
+  <div class="verdict on ok" id="mzSum"></div>
+  <div class="askBtns"><button class="btn sec" id="mzReset" style="margin-right:auto">Reset to defaults</button><button class="btn sec" data-close>Cancel</button><button class="btn" id="mzCreate">Make the mosaic</button></div>
+</div></dialog>
+<dialog id="dMzMap"><div class="dh">Mosaic map<button class="x" data-close>×</button></div><div class="db">
+  <p class="hint">Where every tile goes. The label is burned next to its tile; turn the tile so its ▲ points up.</p>
+  <canvas id="mzMapCv" width="720" height="720" style="width:min(70vh,640px);height:auto;border-radius:8px;background:#111"></canvas>
+  <div class="askBtns"><button class="btn sec" id="mzMapDl">Download the map</button><button class="btn" data-close>Close</button></div>
+</div></dialog>
+<dialog id="dDrive"><div class="dh">DVD drive<button class="x" data-close>×</button></div><div class="db">
+  <p class="hint">The drive used for burning, blanking and measuring.</p>
+  <div id="driveList" class="driveList"></div>
+  <div class="askBtns"><button class="btn sec" data-close>Close</button></div>
+</div></dialog>
+<dialog id="dAbout"><div class="dh">About Disc Studio<button class="x" data-close>×</button></div><div class="db">
+  <div class="abHead"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cd6"/><stop offset=".45" stop-color="#e07ad9"/><stop offset=".75" stop-color="#6fd3ff"/><stop offset="1" stop-color="#6fd39b"/></linearGradient></defs><path d="M1.5 16a14.5 14.5 0 1 0 29.0 0a14.5 14.5 0 1 0 -29.0 0ZM13.6 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="url(#abg)" fill-rule="evenodd"/><path d="M12.27 11.05L7.27 4.42A14.5 14.5 0 0 1 11.52 2.21L14.08 10.10ZM19.73 20.95L24.73 27.58A14.5 14.5 0 0 1 20.48 29.79L17.92 21.90Z" fill="#fff" fill-opacity=".38"/><path d="M21.37 12.90L28.56 8.75A14.5 14.5 0 0 1 29.87 11.76L21.93 14.19ZM10.63 19.10L3.44 23.25A14.5 14.5 0 0 1 2.13 20.24L10.07 17.81Z" fill="#fff" fill-opacity=".18"/><circle cx="16" cy="16" r="13.2" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".7"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#1b1b1b" stroke-opacity=".35"/><path d="M9.8 16a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0ZM13.6 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="#e9e6f2" fill-opacity=".55" fill-rule="evenodd"/><circle cx="16" cy="16" r="6.2" fill="none" stroke="#1b1b1b" stroke-opacity=".25" stroke-width=".6"/><circle cx="16" cy="16" r="4" fill="none" stroke="#1b1b1b" stroke-opacity=".3" stroke-width=".6"/><circle cx="16" cy="16" r="2.4" fill="none" stroke="#1b1b1b" stroke-opacity=".45" stroke-width=".8"/></svg><div><div class="abName">Disc Studio</div><div class="abVer" id="abVer">Version …</div>
+    <div class="abTag">Pictures on the data side of CDs and DVDs: design them, preview the light, burn them.</div></div></div>
+  <div class="abSec"><h4>Built on</h4>
+    <p><a href="https://github.com/Ashley-QwQ/disc-probe" target="_blank" rel="noopener noreferrer">disc-probe</a> by Ashley-QwQ and contributors does the disc work: calibration, colour conversion, the light model and the images.
+      Burning uses growisofs (DVD) and cdrdao or wodim (CD). The idea of pictures on the data side comes from
+      <a href="https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio" target="_blank" rel="noopener noreferrer">DiscImageStudio</a>.</p></div>
+  <div class="abSec"><h4>License</h4>
+    <p>Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3</a>, without any warranty. An unofficial front end for disc-probe, not related to DiscImageStudio.
+      <span id="abAuthor"></span></p></div>
+  <div class="abSec"><h4>This computer</h4><table class="abInfo" id="abInfo"></table></div>
+  <div class="askBtns abBtns"><button class="btn sec" id="abCopy" title="For a bug report: versions, system and drive">Copy system info</button><button class="btn sec" id="abReadme">README</button>
+    <a class="btn sec" id="abRepo" target="_blank" rel="noopener noreferrer" hidden>GitHub</a><a class="btn kofi" href="https://ko-fi.com/nikolavel" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg> Support on Ko-fi</a></div>
+</div></dialog>
+<dialog id="dPattern"><div class="dh"><span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M7.6 5.5v3M6.1 7h3M16.4 15.5v3M14.9 17h3"/></svg></span>Insert test pattern<button class="x" data-close>×</button></div><div class="db">
+  <p class="hint">Lines for checking the geometry and the contrast of your disc. They become a drawing layer, so you can move, erase or delete them like any other layer.</p>
+  <div class="patGrid" id="patKinds">
+    <button class="patK on" data-k="crosses"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M20 4v6M17 7h6M20 30v6M17 33h6M4 20h6M7 17v6M30 20h6M33 17v6"/></svg>Crosses around</button>
+    <button class="patK" data-k="bigcross"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M20 3v13M20 24v13M3 20h13M24 20h13"/></svg>Big cross</button>
+    <button class="patK" data-k="grid"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M12 4.5v31M20 3v34M28 4.5v31M4.5 12h31M3 20h34M4.5 28h31"/></svg>Grid</button>
+    <button class="patK" data-k="spokes"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M20 3v8M20 29v8M3 20h8M29 20h8M8 8l5.6 5.6M26.4 26.4L32 32M32 8l-5.6 5.6M13.6 26.4L8 32"/></svg>Spokes</button>
+    <button class="patK" data-k="rings"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="9"/></svg>Rings</button>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <span>Line width</span><input type="range" id="pLine" min="0.2" max="4" step="0.1" value="0.8"><output id="oLine"></output>
+    <span id="pCountL">Count</span><input type="range" id="pCount" min="2" max="48" step="1" value="8"><output id="oCount"></output>
+    <span id="pSizeL">Cross size</span><input type="range" id="pSize" min="2" max="30" step="0.5" value="10"><output id="oSize"></output>
+    <span id="pRadL">At radius</span><input type="range" id="pRad" min="24" max="58" step="0.5" value="42"><output id="oRad"></output>
+  </div>
+  <div class="row" style="margin-top:8px"><label class="bwOnly">Ink <select id="pInk"><option value="dark">dark</option><option value="light">light</option></select></label>
+    <label class="colourOnly">Colour <input type="color" id="pColour" value="#000000"></label>
+    <span class="file">Lines stay inside the drawing zone (<span id="pZone"></span>).</span></div>
+  <div class="askBtns"><button class="btn sec" data-close>Cancel</button><button class="btn" id="pInsert">Insert</button></div>
+</div></dialog>
+<dialog id="dAsk" class="ask"><div class="dh"><span id="askTitle"></span></div><div class="db">
+  <div class="askBody"><div class="askIcon" id="askIcon"></div><div class="askText"><p id="askMsg"></p>
+    <label class="askField" id="askField"><span id="askLabel"></span><span class="askInput"><input type="text" id="askInput" spellcheck="false" autocomplete="off"><span id="askSuffix"></span></span></label></div></div>
+  <div class="askBtns"><button class="btn sec" id="askNo">Cancel</button><button class="btn" id="askYes">OK</button></div>
+</div></dialog>
+<input type="file" id="projFile" accept=".dstudio,.zip" hidden>
+<script src="static/js/core/dialogs.js"></script>
+<script src="static/js/core/api.js"></script>
+<script src="static/js/editor/layers.js"></script>
+<script src="static/js/editor/properties.js"></script>
+<script src="static/js/editor/render.js"></script>
+<script src="static/js/editor/view.js"></script>
+<script src="static/js/editor/pointer.js"></script>
+<script src="static/js/features/colour.js"></script>
+<script src="static/js/core/project.js"></script>
+<script src="static/js/preview/real-preview.js"></script>
+<script src="static/js/core/jobs.js"></script>
+<script src="static/js/ui/menus.js"></script>
+<script src="static/js/ui/windows.js"></script>
+<script src="static/js/editor/undo.js"></script>
+<script src="static/js/editor/tools.js"></script>
+<script src="static/js/editor/drop.js"></script>
+<script src="static/js/ui/panels.js"></script>
+<script src="static/js/calibration/fine-tune.js"></script>
+<script src="static/js/calibration/drive.js"></script>
+<script src="static/js/features/disc-files.js"></script>
+<script src="static/js/features/cd.js"></script>
+<script src="static/js/ui/status-bar.js"></script>
+<script src="static/js/editor/view-options.js"></script>
+<script src="static/js/features/mosaic.js"></script>
+<script src="static/js/ui/controls.js"></script>
+<script src="static/js/features/examples.js"></script>
+<script src="static/js/features/history.js"></script>
+<script src="static/js/features/shortcuts.js"></script>
+<script src="static/js/features/panorama.js"></script>
+<script src="static/js/features/templates.js"></script>
+<script src="static/js/ui/about.js"></script>
+</body></html>
