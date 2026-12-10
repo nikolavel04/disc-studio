@@ -39,6 +39,8 @@ function md(src){
     s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g,"$1<em>$2</em>");
     s=s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>/^#/.test(u)?`<a href="${u}">${t}</a>`:/^https?:\/\//.test(u)?`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`:t);
     return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>"<code>"+codes[+i]+"</code>")};
+  // GitHub-only parts (the logo and badges) are left out here; "<!-- app: ... -->" lines are shown only here
+  src=src.replace(/<!-- github-only -->[\s\S]*?<!-- \/github-only -->\n?/g,"").replace(/^<!-- app: (.*) -->$/gm,"$1");
   const L=src.replace(/\r/g,"").split("\n"),out=[];let i=0;
   const isBlockStart=l=>/^(#{1,6}\s|```|>|\s*([-*]|\d+\.)\s|\|)/.test(l)||/^-{3,}\s*$/.test(l);
   while(i<L.length){const l=L[i];
