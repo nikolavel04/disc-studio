@@ -29,6 +29,30 @@ The disc work is done by [disc-probe](https://github.com/Ashley-QwQ/disc-probe).
 >
 > Everything runs on the computer with the disc drive. The browser can be on that computer, or on another computer, a tablet or a phone.
 
+<!-- github-only -->
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/real-preview.png" width="860" alt="The real preview: the design as the disc shows it under a light">
+  <br><sub>The real preview: the design as the disc will show it under a light, from disc-probe's measured light model</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/editor.png" alt="The editor"><br><sub><b>Editor</b>: layers, tools, properties and the console</sub></td>
+    <td width="50%"><img src="docs/images/3d.png" alt="The 3D view"><br><sub><b>3D</b>: turn the disc and move the lamp</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/examples.png" alt="Example pictures"><br><sub><b>Example pictures</b>: ready to burn, fitted to your disc</sub></td>
+    <td width="50%"><img src="docs/images/templates.png" alt="Templates"><br><sub><b>Templates</b>: mixtape, birthday and gift discs</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/history.png" alt="Burn history"><br><sub><b>Burn history</b>: every disc with its design and notes</sub></td>
+    <td width="50%"><img src="docs/images/calibration.png" alt="Calibration"><br><sub><b>Calibration</b>: your disc type, measured on your drive</sub></td>
+  </tr>
+</table>
+<!-- /github-only -->
+
 ---
 
 ## Contents
@@ -516,6 +540,7 @@ web/                    the page
   js/ui/                menus, windows, panels, controls, the status bar, About
 examples/               the example pictures (NNN-name.png)
 assets/                 the logo (for the shortcut icon)
+docs/images/            the screenshots in this README
 README.md               this file, also shown in the app (Help → README)
 LICENSE                 GNU GPL v3
 ```
